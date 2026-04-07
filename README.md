@@ -4,61 +4,15 @@ Telegram bot for trading tokens on EVM (Ethereum, Base, BSC) and Solana chains v
 
 ## Quickstart
 
-### Prerequisites
-
-- Python 3.11+
-- PostgreSQL 15+
-- A Telegram bot token from [@BotFather](https://t.me/BotFather)
-- A Chainworks API token — sign up for a free generous tier at [chainworks.co](https://www.chainworks.co/)
-
-### 1. Clone and install
+Prerequisites: a Telegram bot token from [@BotFather](https://t.me/BotFather) and a Chainworks API token (free generous tier at [chainworks.co](https://www.chainworks.co/)).
 
 ```bash
-git clone <repo-url> && cd single-trading-bot
-pip install -r requirements.txt
-```
-
-### 2. Configure environment
-
-```bash
-cp .env.example .env
-```
-
-Edit `.env` and fill in all values:
-
-| Variable | Description |
-|---|---|
-| `CHAINWORKS_API_URL` | Chainworks API endpoint |
-| `CHAINWORKS_API_AUTH_TOKEN` | Your Chainworks API key |
-| `DB_USER` / `DB_PASSWORD` / `DB_NAME` / `DB_HOST` / `DB_PORT` | PostgreSQL credentials |
-| `BOT_TOKEN` | Telegram bot token |
-| `WALLET_ENCRYPTION_KEY` | Any random string — used to encrypt wallet private keys at rest. **Back this up. If lost, all wallets are unrecoverable.** |
-
-### 3. Start the database
-
-Either use an existing PostgreSQL instance or spin one up with Docker:
-
-```bash
-docker compose up -d postgres
-```
-
-Tables and migrations are applied automatically on first run.
-
-### 4. Run the bot
-
-```bash
-python bot.py
-```
-
-Or with Docker (bot + database together):
-
-```bash
+cp .env.example .env   # fill in BOT_TOKEN, CHAINWORKS_API_AUTH_TOKEN, WALLET_ENCRYPTION_KEY, DB creds
+docker compose build
 docker compose up -d
 ```
 
-### 5. Open Telegram
-
-Message your bot and send `/start`. It will create default wallets and settings for each chain.
+Then message your bot on Telegram and send `/start`.
 
 ## Project Structure
 
